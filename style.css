@@ -1,0 +1,149 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-bg-light: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --text-primary: #2b2b3d;
+  --text-secondary: #5c5c72;
+  --accent-blue: #7dd8e0;
+  --accent-purple: #a78bfa;
+  --accent-pink: #f5b8d0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: "Poppins", sans-serif;
+
+  /* нежный фон в духе скриншота: тёплый свет + мягкие цветовые пятна */
+  background:
+    radial-gradient(circle at 20% 20%, rgba(245, 184, 208, 0.5), transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(125, 216, 224, 0.45), transparent 50%),
+    radial-gradient(circle at 50% 90%, rgba(167, 139, 250, 0.35), transparent 55%),
+    linear-gradient(135deg, #f4ede4 0%, #e8ecf3 100%);
+  background-attachment: fixed;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px 28px;
+  border-radius: 28px;
+
+  background: var(--glass-bg);
+  backdrop-filter: blur(25px) saturate(160%);
+  -webkit-backdrop-filter: blur(25px) saturate(160%);
+  border: 1px solid var(--glass-border);
+
+  /* многослойные тени: объём + цветные тонкие оттенки по краям + внутренний блик */
+  box-shadow:
+    0 20px 50px rgba(31, 38, 135, 0.2),      /* мягкая тень объёма снизу */
+    0 8px 20px rgba(0, 0, 0, 0.08),          /* близкая тень для чёткости */
+    0 0 40px rgba(167, 139, 250, 0.15),      /* фиолетовое свечение вокруг */
+    inset 0 1px 1px rgba(255, 255, 255, 0.7), /* блик сверху */
+    inset 1px 0 0 rgba(245, 184, 208, 0.3),  /* розовый оттенок слева */
+    inset -1px 0 0 rgba(125, 216, 224, 0.3); /* голубой оттенок справа */
+}
+
+h1 {
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  color: var(--text-primary);
+  font-family: inherit;
+
+  background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.25));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  /* та же логика: объёмная тень + тонкий цветной кант */
+  box-shadow:
+    0 6px 16px rgba(31, 38, 135, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    inset 1px 0 0 rgba(245, 184, 208, 0.25),
+    inset -1px 0 0 rgba(125, 216, 224, 0.25);
+
+  transition: all 0.25s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: rgba(167, 139, 250, 0.6);
+  box-shadow:
+    0 8px 20px rgba(31, 38, 135, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    0 0 0 3px rgba(167, 139, 250, 0.25),
+    0 0 24px rgba(125, 216, 224, 0.35); /* усиленное свечение в фокусе */
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 14px;
+  cursor: pointer;
+
+  /* градиентная стеклянная кнопка, как "Pulton" на скрине */
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+  box-shadow:
+    0 4px 20px rgba(167, 139, 250, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 24px rgba(167, 139, 250, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+#result {
+  margin-top: 20px;
+  padding: 14px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(255,255,255,0.2));
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+}
